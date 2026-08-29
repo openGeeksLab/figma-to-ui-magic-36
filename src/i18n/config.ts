@@ -329,8 +329,8 @@ const resources = {
       "heroLine1": "Värmebehandlat trä.",
       "heroLine2": "Gjort",
       "heroLine3": " för generationer.",
-      // "heroDescription": "Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
-      "heroDescription": "Genom en naturlig värmebehandlingsprocess förändras träets egenskaper på djupet. Resultatet är ett vackert och stabilt material med hög motståndskraft mot fukt, röta och förändringar i klimatet. Träets naturliga karaktär och unika uttryck bevaras, samtidigt som dess hållbarhet och livslängd förbättras. Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
+      "heroDescription": "Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
+      // "heroDescription": "Genom en naturlig värmebehandlingsprocess förändras träets egenskaper på djupet. Resultatet är ett vackert och stabilt material med hög motståndskraft mot fukt, röta och förändringar i klimatet. Träets naturliga karaktär och unika uttryck bevaras, samtidigt som dess hållbarhet och livslängd förbättras.Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
       
        // Features
        "unmatchedStability": "Oöverträffad stabilitet",
