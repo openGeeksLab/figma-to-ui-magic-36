@@ -25,7 +25,7 @@ const resources = {
       "phone": "Phone:",
       "cookiePolicy": "Cookie Policy",
       "termsOfUse": "General Terms of Use",
-      "proudlyMadeBy": "Proudly made by ❤️ OpenGeeksLab",
+      "proudlyMadeBy": "Proudly made by ❤️ Purposly.se",
       
       // About page
       "aboutUs": "About",
@@ -235,7 +235,7 @@ const resources = {
       "phone": "Telefon:",
       "cookiePolicy": "Cookie Policy",
       "termsOfUse": "Allmänna Villkor",
-      "proudlyMadeBy": "Stolt gjord av ❤️ OpenGeeksLab",
+      "proudlyMadeBy": "Stolt gjord av ❤️ Purposly.se",
       
       // About page
       "aboutUs": "Om",
