@@ -208,9 +208,9 @@ const resources = {
        "fillTheForm": "Fill the Form",
        "productDescription": "is a sophisticated 3D cladding of Nordic Pine. It creates a visually elegant and modern wood surface. Highly suitable for facades, interiors, and other decorative surfaces where a sustainable and chemical-free wood surface is desired. Additionally, if left untreated outside, it develops a beautiful naturally greyed patina.",
        "defaultSpecifications": {
-         "dimensionallyStable": "Dimensionally stable",
-         "withoutChemicals": "Without added chemicals", 
-         "naturalProduct": "100% natural product"
+         "dimensionallyStable": "Måttstabilt",
+         "withoutChemicals": "Utan tillsatta kemikalier", 
+         "naturalProduct": "100 % naturlig produkt"
        }
     }
   },
