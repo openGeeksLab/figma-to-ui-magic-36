@@ -227,8 +227,8 @@ const resources = {
       // Footer
       "company": "Företag",
       "product": "Produkt",
-      "exteriorPanels": "Utomhus Trätäckningar",
-      "interiorPanels": "Inomhus Trätäckningar",
+      "exteriorPanels": "Termoträpanell",
+      "interiorPanels": "Thermoträtrall",
       "privacyPolicy": "Integritetspolicy",
       "address": "Adress:",
       "email": "E-post:",
