@@ -385,7 +385,7 @@ const resources = {
       
       // Surface treatments
       "surfaceTreatment": "Ytbehandling",
-      "smoothPlaned": "Släthyvlad",
+      "smoothPlaned": "Slät Hyvlad",
       "roughSawn": "Grovt sågad",
       "brushed": "Borstad",
       "dimensions": "Dimensioner",
