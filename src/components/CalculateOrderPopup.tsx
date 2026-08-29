@@ -29,7 +29,8 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
   const [formData, setFormData] = useState({
     length: '',
     width: '',
-    square: ''
+    square: '',
+    email: '',
   });
   const [calculatedPrice, setCalculatedPrice] = useState<number | null>(null);
   const [selectedSurfaceTreatment, setSelectedSurfaceTreatment] = useState(surfaceTreatment || '');
@@ -155,7 +156,8 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
     try {
       const emailData = {
         name: "Price Calculation Request",
-        email: "info@nordicthermotra.se",
+        // email: "info@nordicthermotra.se",
+        email: formData.email,
         phone: "Not provided",
         message: "Customer has requested a price calculation for the selected product configuration.",
         productDetails: {
@@ -200,7 +202,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
 
   const handleClose = () => {
     setIsOpen(false);
-    setFormData({ length: '', width: '', square: '' });
+    setFormData({ length: '', width: '', square: '',email: '' });
     setCalculatedPrice(null);
   };
 
@@ -291,6 +293,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
                   />
                   <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">m²</span>
                 </div>
+                <div className="relative"> <Input type="email" name="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value })) } className="w-full h-12 px-4 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm" required /> </div>
               </div>
 
             {/* Price Section */}
