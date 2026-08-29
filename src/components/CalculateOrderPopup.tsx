@@ -229,7 +229,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
           {/* Header */}
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-[#454545] mb-2">
-              Calculate <span className="text-[#DCB481]">your</span> order
+            Beräkna <span className="text-[#DCB481]">din</span> beställning
             </h2>
             <p className="text-gray-600">Fyll i formuläret för att få en ungefärlig prisuppskattning.</p>
           </div>
@@ -299,7 +299,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
 
             {/* Price Section */}
             <div className="flex flex-col justify-center items-center lg:items-start">
-              <h3 className="text-xl font-semibold text-[#454545] mb-4">Your prise is:</h3>
+              <h3 className="text-xl font-semibold text-[#454545] mb-4">Ditt pris är:</h3>
               <div className="text-4xl font-bold text-[#DCB481] mb-4">
                 {calculatedPrice ? `${calculatedPrice.toFixed(0)} SEK*` : '-- SEK*'}
               </div>
