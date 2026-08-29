@@ -69,7 +69,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         if (
           productDetails?.colorName !== 'Obehandlat trä' &&
           productDetails?.colorName !== 'Natural' &&
-          (productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn')
+          (productDetails?.surfaceTreatment === 'Borstad' || productDetails?.surfaceTreatment === 'Finely sawn')
         ) {
             // Якщо колір "Colors" і обробка "Brushed" або "Finely sawn"
               setCalculatedPrice((basePrice + 2.5) * 1.35 * 1.5 * kurs * square);
@@ -84,7 +84,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
               // setCalculatedPrice(2000);
         } 
         else if (
-          productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn'
+          productDetails?.surfaceTreatment === 'Borstad' || productDetails?.surfaceTreatment === 'Finely sawn'
         ) {
             // Якщо тільки обробка "Brushed" або "Finely sawn"
               setCalculatedPrice((basePrice + 2.5) * 1.25 * 1.5 * kurs * square);
@@ -116,7 +116,8 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         if (
           productDetails?.colorName !== 'UObehandlat trä' &&
           productDetails?.colorName !== 'Natural' &&
-          (productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn')
+          // (productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn')
+          (productDetails?.surfaceTreatment === 'Hyvlad' || productDetails?.surfaceTreatment === 'Borstad')
         ) {
             // Якщо колір "Colors" і обробка "Brushed" або "Finely sawn"
               setCalculatedPrice((basePrice + 2.5+7.0) * 1.25 * 1.5 * kurs * squareValue);
@@ -131,7 +132,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
               // setCalculatedPrice(2000);
         } 
         else if (
-          productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn'
+          productDetails?.surfaceTreatment === 'Borstad' || productDetails?.surfaceTreatment === 'Finely sawn'
         ) {
             // Якщо тільки обробка "Brushed" або "Finely sawn"
               setCalculatedPrice((basePrice + 2.5) * 1.25 * 1.5 * kurs * squareValue);
