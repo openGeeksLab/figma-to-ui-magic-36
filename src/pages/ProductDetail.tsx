@@ -480,9 +480,9 @@ const ProductDetail = () => {
 </div>
                        <span className="text-gray-600">
   {t('surface')}: {
-    selectedSurfaceTreatment === 'Slät Hyvlad'
+    selectedSurfaceTreatment === 'Smooth planed'
       ? t('smoothPlaned')
-      : selectedSurfaceTreatment === 'Borstad'
+      : selectedSurfaceTreatment === 'Brushed'
         ? t('brushed')
         : selectedSurfaceTreatment
   }
