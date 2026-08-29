@@ -26,7 +26,7 @@ const Index = () => {
           
           <IntroSection />
           
-          <ImageGallery />
+          {/* <ImageGallery /> */}
           
           <section className="flex flex-col items-center gap-16 w-full px-8 py-24 max-xl:px-6 max-lg:px-6 max-md:px-5 max-md:py-[60px] max-sm:px-4 max-sm:py-10">
             <header className="w-full max-w-[778px] text-[#454545] text-center text-[42px] font-bold max-md:w-full max-md:text-[32px] max-sm:text-2xl">
