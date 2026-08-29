@@ -505,7 +505,7 @@ const ProductDetail = () => {
                 }}
               >
                 <button className="w-full bg-[#DCB481] text-white py-4 px-6 rounded-lg font-semibold hover:bg-[#C8A373] transition-colors text-lg">
-                  Calculate Price
+                  {/* Calculate Price */} Beräkna pris
                 </button>
               </CalculateOrderPopup>
             </div>

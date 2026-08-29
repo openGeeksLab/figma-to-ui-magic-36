@@ -213,7 +213,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         {children}
       </DialogTrigger>
       <DialogContent className="max-w-2xl w-full bg-[#F3F0E7] rounded-[28px] p-8 border-0 [&>button]:hidden">
-        <DialogTitle className="sr-only">Calculate Your Order</DialogTitle>
+        <DialogTitle className="sr-only">Beräkna din beställning</DialogTitle>
         <DialogDescription className="sr-only">Fill out the form to get an approximate estimate for your order</DialogDescription>
         <div className="relative">
           {/* Close Button */}
@@ -231,7 +231,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
             <h2 className="text-3xl font-bold text-[#454545] mb-2">
               Calculate <span className="text-[#DCB481]">your</span> order
             </h2>
-            <p className="text-gray-600">Fill out the form to get an approximate estimate</p>
+            <p className="text-gray-600">Fyll i formuläret för att få en ungefärlig prisuppskattning.</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -257,7 +257,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
                   <Input
                     type="text"
                     name="length"
-                    placeholder="Length"
+                    placeholder=" Längd"
                     value={formData.length}
                     onChange={handleInputChange}
                     className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
@@ -271,7 +271,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
                   <Input
                     type="text"
                     name="width"
-                    placeholder="Wide"
+                    placeholder="Bredd"
                     value={formData.width}
                     onChange={handleInputChange}
                     className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
@@ -285,7 +285,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
                   <Input
                     type="text"
                     name="square"
-                    placeholder="Square"
+                    placeholder="Yta"
                     value={formData.square}
                     onChange={handleInputChange}
                     className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
@@ -304,7 +304,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
                 {calculatedPrice ? `${calculatedPrice.toFixed(0)} SEK*` : '-- SEK*'}
               </div>
               <p className="text-sm text-gray-500 text-center lg:text-left">
-                * The calculation is approximate. Leave a request and we will make an exact calculation of your order.
+              * Beräkningen är ungefärlig. Skicka en förfrågan så återkommer vi med en exakt beräkning av din beställning.
               </p>
             </div>
           </div>
@@ -315,7 +315,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
               onClick={handleContactUs}
               className="bg-white hover:bg-gray-50 text-[#454545] py-3 px-8 rounded-full font-medium border border-gray-200 transition-colors"
             >
-              Contact Us
+              Kontakta oss
             </button>
           </div>
         </div>
