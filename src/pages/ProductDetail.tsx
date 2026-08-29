@@ -475,7 +475,7 @@ const ProductDetail = () => {
                      {/* Selected Surface Treatment */}
                      <div className="flex items-center space-x-2">
                        <Check className="w-5 h-5 text-green-500" />
-                       <span className="text-gray-600">{t('surface')}: {t(selectedSurfaceTreatment === 'Slät Hyvlad' ? 'smoothPlaned' : selectedSurfaceTreatment === 'Borstad' ? 'roughSawn' : 'brushed')}</span>
+                       <span className="text-gray-600">{t('surface')}: {t(selectedSurfaceTreatment === 'SlätHyvlad' ? 'smoothPlaned' : selectedSurfaceTreatment === 'Borstad' ? 'roughSawn' : 'brushed')}</span>
                      </div>
                      
                      {/* Selected Color */}
