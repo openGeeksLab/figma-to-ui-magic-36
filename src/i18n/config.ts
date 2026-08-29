@@ -325,11 +325,12 @@ const resources = {
       "stockholmHouseDescription": "I hjärtat av skärgården var materialen tvungna att vara tillräckligt starka för att klara de hårda väderförhållandena, men ändå tillräckligt lätta för att underlätta installationen. Efter omfattande tester valde de Thermowood F-3 släthyvlade profiler i kombination med tre olika dimensioner 90 mm, 115 mm och 140 mm för dess hållbarhet, motståndskraft mot väder och vind samt estetiska tilltal. Resultatet är en fantastisk och funktionell plats som erbjuder en avkopplande och naturnära känsla.",
       "getFreeSample": "Våra Produkter",
       
-      // Hero section
-      "heroLine1": "Naturligt hållbar,",
-      "heroLine2": "Pålitlig,",
-      "heroLine3": "Hållbar tack vare teknik",
-      "heroDescription": "Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
+      // Hero section was Naturligt hållbar, Pålitlig, Hållbar tack vare teknik
+      "heroLine1": "Värmebehandlat trä.",
+      "heroLine2": "Gjort",
+      "heroLine3": " för generationer.",
+      // "heroDescription": "Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
+      "heroDescription": "Genom en naturlig värmebehandlingsprocess förändras träets egenskaper på djupet. Resultatet är ett vackert och stabilt material med hög motståndskraft mot fukt, röta och förändringar i klimatet. Träets naturliga karaktär och unika uttryck bevaras, samtidigt som dess hållbarhet och livslängd förbättras. Drivs av banbrytande teknik. Upplev vetenskapens styrka med vårt ultrasäkra, värmebehandlade trä. Genom innovation kombinerar vårt trä avancerad vetenskap och precisionsingenjörskap för enastående prestanda.",
       
        // Features
        "unmatchedStability": "Oöverträffad stabilitet",
