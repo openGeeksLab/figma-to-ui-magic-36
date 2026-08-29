@@ -116,8 +116,8 @@ const ContactForm = () => {
 
       const text = await response.text();
 
-alert(`Status:, ${response.status}`);
-alert(`Response:, ${text}`);
+//alert(`Status:, ${response.status}`);
+//alert(`Response:, ${text}`);
 
 const result = text ? JSON.parse(text) : {};
       if (!response.ok) {
