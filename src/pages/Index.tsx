@@ -6,7 +6,7 @@ import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import IntroSection from '@/components/IntroSection';
 import ContentSection from '@/components/ContentSection';
-import ImageGallery from '@/components/ImageGallery';
+// import ImageGallery from '@/components/ImageGallery';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
