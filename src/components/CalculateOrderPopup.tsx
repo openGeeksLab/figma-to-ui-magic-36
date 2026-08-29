@@ -66,7 +66,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         const kurs = 11.15;
         // setCalculatedPrice(square*basePrice*1.25*1.5*kurs);
         if (
-          productDetails?.colorName !== 'Unstained wood' &&
+          productDetails?.colorName !== 'Obehandlat trä' &&
           productDetails?.colorName !== 'Natural' &&
           (productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn')
         ) {
@@ -75,7 +75,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
               // setCalculatedPrice(1000);
         } 
         else if (
-          productDetails?.colorName !== 'Unstained wood' &&
+          productDetails?.colorName !== 'Obehandlat trä' &&
           productDetails?.colorName !== 'Natural'
         ) {
             // Якщо тільки колір "Colors"
@@ -113,7 +113,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         const basePrice = isSpecialCladdingRoute ? 21.5 : 25;
         const kurs = 11.15;
         if (
-          productDetails?.colorName !== 'Unstained wood' &&
+          productDetails?.colorName !== 'UObehandlat trä' &&
           productDetails?.colorName !== 'Natural' &&
           (productDetails?.surfaceTreatment === 'Brushed' || productDetails?.surfaceTreatment === 'Finely sawn')
         ) {
@@ -122,7 +122,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
               // setCalculatedPrice(1000);
         } 
         else if (
-          productDetails?.colorName !== 'Unstained wood' &&
+          productDetails?.colorName !== 'Obehandlat trä' &&
           productDetails?.colorName !== 'Natural'
         ) {
             // Якщо тільки колір "Colors"
