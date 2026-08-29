@@ -92,27 +92,21 @@ const Gallery = () => {
                   <Dialog key={image.id}>
                     <DialogTrigger asChild>
                       <div className="group relative overflow-hidden rounded-[16px] cursor-pointer hover:scale-[1.02] transition-transform duration-300 break-inside-avoid mb-4">
-                        <img
-                          src={image.image_url}
-                          alt={image.title}
-                          className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-                          loading={index < 4 ? "eager" : "lazy"}
-                          decoding="async"
-                          fetchPriority={index < 2 ? "high" : "low"}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                          style={{
-                            contentVisibility: index >= 8 ? 'auto' : 'visible',
-                            containIntrinsicSize: index >= 8 ? '300px 400px' : 'none',
-                          }}
-                          onLoad={(e) => {
-                            const img = e.target as HTMLImageElement;
-                            img.style.opacity = '1';
-                          }}
-                          onError={(e) => {
-                            const img = e.target as HTMLImageElement;
-                            img.src = '/placeholder.svg';
-                          }}
-                        />
+                      <img
+  src={image.image_url}
+  alt={image.title}
+  className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
+  loading={index < 3 ? "eager" : "lazy"}
+  decoding="async"
+  fetchPriority={index === 0 ? "high" : "auto"}
+  onError={(e) => {
+    const img = e.currentTarget;
+    if (!img.dataset.error) {
+      img.dataset.error = "true";
+      img.src = "/placeholder.svg";
+    }
+  }}
+/>
                         <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-opacity duration-300" />
                         
                         {/* Image title overlay */}
