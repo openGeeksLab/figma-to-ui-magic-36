@@ -175,7 +175,7 @@ const resources = {
       // Surface treatments
       "surfaceTreatment": "Surface Treatment",
       "smoothPlaned": "Smooth planed",
-      "roughSawn": "Finely sawn",
+      // "roughSawn": "Finely sawn",
       "brushed": "Brushed",
       "dimensions": "Dimensions",
       "toneColor": "Tone Color",
@@ -385,8 +385,8 @@ const resources = {
       
       // Surface treatments
       "surfaceTreatment": "Ytbehandling",
-      "smoothPlaned": "Slät hyvlad",
-      "roughSawn": "Grovt sågad",
+      "smoothPlaned": "Hyvlad",
+      // "roughSawn": "Grovt sågad",
       "brushed": "Borstad",
       "dimensions": "Dimensioner",
       "toneColor": "Tonfärg",
