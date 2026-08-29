@@ -498,7 +498,7 @@ const ProductDetail = () => {
                      {/* Original product details */}
                      {(getProductDetails() as string[] || []).map((detail, index) => (
                        <div key={index} className="flex items-center space-x-2">
-                         Selected: "{detail}"
+                         {/* Selected: "{detail}" */}
                          <Check className="w-5 h-5 text-green-500" />
                          <span className="text-gray-600">{detail}</span>
                        </div>
