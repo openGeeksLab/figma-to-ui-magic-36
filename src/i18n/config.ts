@@ -232,7 +232,7 @@ const resources = {
       
       // Footer
       "company": "Företag",
-      "product": "Produkt",
+      "product": "Produkter:",
       "exteriorPanels": "Termoträpanell",
       "interiorPanels": "Thermoträtrall",
       "privacyPolicy": "Integritetspolicy",
