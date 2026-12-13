@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Users, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const Features = () => {
@@ -42,23 +42,15 @@ const Features = () => {
         </svg>
       ),
       titleKey: "noResin"
-    },
-    {
-      icon: <Wrench size={24} color="#C09E85" strokeWidth={1.5} />,
-      titleKey: "lowMaintenance"
-    },
-    {
-      icon: <Users size={24} color="#C09E85" strokeWidth={1.5} />,
-      titleKey: "tailoredApproach"
     }
   ];
 
   return (
-    <section className="grid h-[54px] w-full grid-cols-[repeat(7,1fr)] pt-0 pb-[86px] px-8 mt-16 max-xl:px-6 max-lg:px-6 max-md:grid-cols-[repeat(2,1fr)] max-md:grid-rows-[repeat(3,1fr)] max-md:h-auto max-md:gap-5 max-md:px-5 max-md:py-10 max-sm:grid-cols-[1fr] max-sm:px-4 max-sm:py-[30px]" aria-label="Product features">
-      {features.map((feature, index) => (
+    <section className="mx-auto mt-16 flex w-full max-w-[100vw] flex-wrap justify-center px-4 sm:px-6 lg:px-8" aria-label="Product features">
+      {features.map((feature) => (
         <div
-          key={index}
-          className="flex flex-col items-center gap-2.5 px-5 py-0 border-r-[#E5E4E0] border-r border-solid max-md:p-5 max-md:border-r-[none] max-md:border-b-[#E5E4E0] max-md:border-b max-md:border-solid max-sm:border-r-[none] max-sm:border-b-[#E5E4E0] max-sm:border-b max-sm:border-solid last:border-r-0"
+          key={feature.titleKey}
+          className="flex w-full flex-col items-center gap-2.5 border-[#E5E4E0] px-3 py-5 max-sm:border-b max-sm:last:border-b-0 sm:w-1/3 lg:w-1/5 lg:border-r lg:py-0 lg:last:border-r-0"
         >
           <div className="w-6 h-6 flex items-center justify-center" aria-hidden="true">
             {feature.icon}

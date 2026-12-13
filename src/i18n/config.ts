@@ -131,8 +131,6 @@ const resources = {
        "sustainabilityFeature": "Sustainability",
       "toxinFree": "Toxin-free and Chemical-free",
       "noResin": "No Resin",
-      "lowMaintenance": "Low Maintenance",
-       "tailoredApproach": "Tailored Approach for Each Customer",
        
        // Feature descriptions
        "enhancedDurabilityDesc": "Enhanced durability to resist wear while preserving beauty.",
@@ -346,8 +344,6 @@ const resources = {
        "sustainabilityFeature": "Hållbarhet",
        "toxinFree": "Giftfri och kemikaliefri",
        "noResin": "Kådfri yta",
-       "lowMaintenance": "Lågt underhåll",
-       "tailoredApproach": "Skräddarsydd lösning för varje kund",
        
        // Feature descriptions
        "enhancedDurabilityDesc": "Förbättrad hållbarhet för att motstå slitage samtidigt som skönheten bevaras.",
