@@ -20,7 +20,7 @@ const IntroSection: React.FC = () => {
         </div>
         
         <div className="text-[#454545] text-lg font-normal leading-[26.28px] max-sm:text-base">
-          Creates a connection between urban life and nature. Grown and strengthened in the harsh climate of Finland, the renewable Nordic forest provides us the best wood material, which we enhance with heat and steam only. Lunawood offers an easy-to-maintain, long-lasting and thoroughly sustainable wood products for all climates.
+          {/* Creates a connection between urban life and nature. Grown and strengthened in the harsh climate of Finland, the renewable Nordic forest provides us the best wood material, which we enhance with heat and steam only. Lunawood offers an easy-to-maintain, long-lasting and thoroughly sustainable wood products for all climates. */}
         </div>
         
         <Link to="/products">
