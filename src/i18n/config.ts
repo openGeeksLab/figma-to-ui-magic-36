@@ -7,7 +7,11 @@ const resources = {
   en: {
     translation: {
       // Header
+      "home": "Home",
       "products": "Products",
+      "panelBreadcrumb": "Cladding",
+      "accessories": "Accessories",
+      "similarProducts": "<accent>Similar</accent> Products",
       "gallery": "Gallery", 
       "about": "About",
       "blog": "Blog",
@@ -217,7 +221,11 @@ const resources = {
   sv: {
     translation: {
       // Header
+      "home": "Hem",
       "products": "Produkter",
+      "panelBreadcrumb": "Termoträpaneller",
+      "accessories": "Tillbehör",
+      "similarProducts": "<accent>Liknande</accent> produkter",
       "gallery": "Galleri",
       "about": "Om oss", 
       "blog": "Blogg",
@@ -337,7 +345,7 @@ const resources = {
        "enhancedDurability": "Förbättrad hållbarhet",
        "sustainabilityFeature": "Hållbarhet",
        "toxinFree": "Giftfri och kemikaliefri",
-       "noResin": "Ingen hartser",
+       "noResin": "Kådfri yta",
        "lowMaintenance": "Lågt underhåll",
        "tailoredApproach": "Skräddarsydd lösning för varje kund",
        
@@ -380,7 +388,7 @@ const resources = {
       
       // Product types
       "cladding": "Fasadpanel",
-      "decking": "Däck",
+      "decking": "Thermoträtrall",
       "allProducts": "Alla Produkter",
       
       // Surface treatments
@@ -415,7 +423,7 @@ const resources = {
        // Product detail page
        "specification": "Specifikation",
        "details": "Detaljer",
-       "personalisedOrders": "Personalanpassade beställningar",
+       "personalisedOrders": "Skräddarsydda beställningar",
        "fillTheForm": "Fyll i formuläret",
        "productDescription": "är en sofistikerad 3D-beklädnad av nordisk tall. Den skapar en visuellt elegant och modern träyta. Är mycket lämplig för fasader, interiörer och andra dekorativa ytor där en hållbar och kemikaliefri träyta önskas. Dessutom utvecklar den en vacker naturligt gråtonad patina om den lämnas obehandlad utomhus.",
        "defaultSpecifications": {
@@ -427,12 +435,17 @@ const resources = {
    }
 };
 
+i18n.on('languageChanged', language => {
+  document.documentElement.lang = language;
+});
+
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'en',
+    fallbackLng: 'sv',
+    supportedLngs: ['sv', 'en'],
     debug: false,
     
     interpolation: {
@@ -440,7 +453,9 @@ i18n
     },
     
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      // Ignore browser languages cached by the previous automatic detector.
+      lookupLocalStorage: 'nordicthermotra.language',
+      order: ['localStorage'],
       caches: ['localStorage']
     }
   });

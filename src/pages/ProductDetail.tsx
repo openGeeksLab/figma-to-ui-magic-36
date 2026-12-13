@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FAQ from '@/components/FAQ';
@@ -140,9 +140,12 @@ const ProductDetail = () => {
 
   const getTypeDisplayName = (type: string) => {
     switch(type.toLowerCase()) {
-      case 'deckning': return 'Deckning';
-      case 'cladding': return 'Cladding';
-      case 'accessories': return 'Accessories';
+      case 'deckning':
+      case 'decking':
+      case 'däck': return t('decking');
+      case 'träpanel':
+      case 'cladding': return t('panelBreadcrumb');
+      case 'accessories': return t('accessories');
       default: return type;
     }
   };
@@ -198,9 +201,9 @@ const ProductDetail = () => {
       {/* Breadcrumb */}
       <div className="w-full px-8 py-4 max-md:px-5 max-sm:px-4 overflow-x-hidden">
         <nav className="text-sm text-gray-600">
-          <Link to="/" className="hover:text-[#DCB481]">Home</Link>
+          <Link to="/" className="hover:text-[#DCB481]">{t('home')}</Link>
           <span className="mx-2">/</span>
-          <Link to="/products" className="hover:text-[#DCB481]">Products</Link>
+          <Link to="/products" className="hover:text-[#DCB481]">{t('products')}</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-400">{getTypeDisplayName(type || '')}</span>
           <span className="mx-2">/</span>
@@ -550,9 +553,8 @@ const ProductDetail = () => {
       {similarProducts.length > 0 && (
         <section className="w-full px-4 py-12 max-md:px-3 max-sm:px-2 overflow-hidden">
           <div className="max-w-6xl mx-auto px-0">
-            <h2 className="text-2xl md:text-4xl font-bold mb-8 max-sm:text-xl break-words">
-              <span className="text-[#DCB481]">Similar </span>
-              <span className="text-[#454545]">Products</span>
+            <h2 className="text-2xl md:text-4xl font-bold text-[#454545] mb-8 max-sm:text-xl break-words">
+              <Trans i18nKey="similarProducts" components={{ accent: <span className="text-[#DCB481]" /> }} />
             </h2>
             
             {/* Products Grid */}

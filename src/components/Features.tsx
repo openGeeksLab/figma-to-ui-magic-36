@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Users, ShieldCheck, Ban } from 'lucide-react';
+import { Wrench, Users, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const Features = () => {
@@ -36,7 +36,11 @@ const Features = () => {
       titleKey: "toxinFree"
     },
     {
-      icon: <Ban size={24} color="#C09E85" strokeWidth={1.5} />,
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C09E85" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 6l3-4c2 4 7 8 7 13M6.5 9.5A9 9 0 0 0 5 15a7 7 0 0 0 12 4.9M2 2l20 20" />
+        </svg>
+      ),
       titleKey: "noResin"
     },
     {
