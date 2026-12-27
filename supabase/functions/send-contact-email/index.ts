@@ -1,3 +1,4 @@
+import { validRequest } from "../_shared/contactValidation.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 
@@ -10,9 +11,9 @@ const corsHeaders = {
 };
 
 interface ContactEmailRequest {
-  name: string;
+  name?: string;
   email: string;
-  phone: string;
+  phone?: string;
   message: string;
   productDetails?: {
     productName?: string;
@@ -33,9 +34,17 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { name, email, phone, message, productDetails }: ContactEmailRequest = await req.json();
-
-    console.log("Processing contact form submission:", { name, email, phone });
+    const data: ContactEmailRequest = await req.json();
+    if (!validRequest(data)) {
+      return new Response(JSON.stringify({ error: "Missing or invalid required fields" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { name, email, phone, productDetails } = data;
+    const message = data.message.trim()
+      .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+      .replaceAll("\n", "<br>");
 
     // Send confirmation email to the customer
     const customerEmailResponse = await resend.emails.send({
@@ -45,7 +54,7 @@ const handler = async (req: Request): Promise<Response> => {
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
           <div style="background-color: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
-            <h1 style="color: #454545; font-size: 28px; margin-bottom: 20px;">Thank you for your message, ${name}!</h1>
+            <h1 style="color: #454545; font-size: 28px; margin-bottom: 20px;">Thank you for your message${productDetails ? "" : `, ${name}`}!</h1>
             <p style="color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px;">
               We have received your message and will get back to you within 24 hours with the latest product information and business opportunities.
             </p>
@@ -66,14 +75,14 @@ const handler = async (req: Request): Promise<Response> => {
     const adminEmailResponse = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
       to: ["drudeveldvurech@gmail.com", "info@nordicthermotra.se"], // Replace with your actual admin email
-      subject: `New Contact Form Submission from ${name}`,
+      subject: productDetails ? "Price calculation request" : `New Contact Form Submission from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <h1 style="color: #454545;">New Contact Form Submission</h1>
           <div style="background-color: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p><strong>Name:</strong> ${name}</p>
+            ${productDetails ? "" : `<p><strong>Name:</strong> ${name}</p>`}
             <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone:</strong> ${phone}</p>
+            ${productDetails ? "" : `<p><strong>Phone:</strong> ${phone}</p>`}
             ${productDetails ? `
             <h3 style="color: #454545; margin-top: 20px;">Product Details:</h3>
             <div style="background-color: #ffffff; padding: 15px; border-radius: 5px; margin: 10px 0;">

@@ -7,8 +7,10 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { hasText, measurement, validEmail } from '../../supabase/functions/_shared/contactValidation';
 import { X } from "lucide-react";
 
 interface CalculateOrderPopupProps {
@@ -19,47 +21,48 @@ interface CalculateOrderPopupProps {
     dimension: string;
     colorName: string;
   };
-  surfaceTreatment?: string;
-  toneColor?: string;
 }
 
-const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, productDetails, surfaceTreatment, toneColor }) => {
+const emptyOrder = { length: '', width: '', square: '', message: '', email: '' };
+const fields = [
+  { key: 'length', label: 'Längd', unit: 'mm' },
+  { key: 'width', label: 'Bredd', unit: 'mm' },
+  { key: 'square', label: 'Yta', unit: 'm²' },
+  { key: 'message', label: 'Övriga önskemål', unit: '' },
+  { key: 'email', label: 'E-post', unit: '' },
+] as const;
+
+const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, productDetails }) => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    length: '',
-    width: '',
-    square: '',
-    email: '',
-  });
+  const [formData, setFormData] = useState(emptyOrder);
   const [calculatedPrice, setCalculatedPrice] = useState<number | null>(null);
-  const [selectedSurfaceTreatment, setSelectedSurfaceTreatment] = useState(surfaceTreatment || '');
-  const [selectedToneColor, setSelectedToneColor] = useState(toneColor || '');
+  const [showErrors, setShowErrors] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const errors = {
+    length: !measurement(formData.length) && 'Ange en längd större än 0.',
+    width: !measurement(formData.width) && 'Ange en bredd större än 0.',
+    square: !measurement(formData.square) && 'Ange en yta större än 0.',
+    message: !hasText(formData.message) && 'Beskriv kort dina önskemål.',
+    email: !validEmail(formData.email) && 'Ange en giltig e-postadress.',
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     
-    // Only allow numbers and decimal points
-    const numericValue = value.replace(/[^0-9.]/g, '');
-    
-    setFormData(prev => ({
-      ...prev,
-      [name]: numericValue
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (name === 'email' || name === 'message') return;
 
-    // Auto-calculate square meters when length and width are provided
+    setCalculatedPrice(null);
     if (name === 'length' || name === 'width') {
-      const length = name === 'length' ? parseFloat(numericValue) : parseFloat(formData.length);
-      const width = name === 'width' ? parseFloat(numericValue) : parseFloat(formData.width);
-      
-      if (length && width && !isNaN(length) && !isNaN(width)) {
-        const square = (length * width) / 1000000;
-        setFormData(prev => ({
-          ...prev,
-          square: square.toFixed(2)
-        }));
-        
+      const length = measurement(name === 'length' ? value : formData.length);
+      const width = measurement(name === 'width' ? value : formData.width);
+      const square = (length * width) / 1000000;
+      if (Number.isFinite(square) && square > 0) {
+        setFormData(prev => ({ ...prev, square: square.toFixed(2) }));
+
         // Calculate approximate price based on route 
         const isSpecialCladdingRoute = ['/cladding/f-1', '/cladding/f-2', '/cladding/f-3', '/cladding/f-4', '/cladding/f-5', '/cladding/f-6', '/cladding/f-8', '/cladding/f-10', '/cladding/shp-s', '/cladding/shp' ].includes(location.pathname);
         // const isSpecialRoute = ['/cladding/f-9', '/cladding/f-7'].includes(location.pathname);//Deco must be added to the list
@@ -107,8 +110,8 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
     }
     
     // Handle direct square input
-    if (name === 'square' && numericValue) {
-      const squareValue = parseFloat(numericValue);
+    if (name === 'square') {
+      const squareValue = measurement(value);
       if (!isNaN(squareValue)) {
         const isSpecialCladdingRoute = ['/cladding/f-1', '/cladding/f-2', '/cladding/f-3', '/cladding/f-4', '/cladding/f-5', '/cladding/f-6', '/cladding/f-8', '/cladding/f-10', '/cladding/shp-s', '/cladding/shp' ].includes(location.pathname);
         const basePrice = isSpecialCladdingRoute ? 21.5 : 25;
@@ -146,21 +149,28 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
     }
   };
 
-  const handleSavePDF = () => {
-    toast({
-      title: "PDF Generated",
-      description: "Your calculation has been saved as PDF.",
-    });
-  };
+  const handleContactUs = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    const invalid = fields.find(({ key }) => errors[key]);
+    if (invalid) {
+      setShowErrors(true);
+      event.currentTarget.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${invalid.key}"]`)?.focus();
+      return;
+    }
+    if (!Number.isFinite(calculatedPrice)) {
+      toast({ title: "Kontrollera måtten och försök igen." });
+      return;
+    }
 
-  const handleContactUs = async () => {
+    setIsSubmitting(true);
     try {
       const emailData = {
+        // Keep the existing mail template compatible until the Edge Function is updated.
         name: "Price Calculation Request",
-        // email: "info@nordicthermotra.se",
-        email: formData.email,
         phone: "Not provided",
-        message: "Customer has requested a price calculation for the selected product configuration.",
+        email: formData.email.trim(),
+        message: formData.message.trim(),
         productDetails: {
           productName: productDetails?.productName,
           surfaceTreatment: productDetails?.surfaceTreatment,
@@ -182,6 +192,7 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
       });
 
       if (response.ok) {
+        handleClose();
         toast({
           title: "Request Sent",
           description: "We'll get back to you with an exact calculation.",
@@ -197,13 +208,15 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
         title: "Error",
         description: "Failed to send request. Please try again.",
       });
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsOpen(false);
   };
 
   const handleClose = () => {
     setIsOpen(false);
-    setFormData({ length: '', width: '', square: '',email: '' });
+    setFormData(emptyOrder);
+    setShowErrors(false);
     setCalculatedPrice(null);
   };
 
@@ -212,12 +225,13 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className="max-w-2xl w-full bg-[#F3F0E7] rounded-[28px] p-8 border-0 [&>button]:hidden">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto max-w-2xl w-full bg-[#F3F0E7] rounded-[28px] p-8 border-0 [&>button]:hidden">
         <DialogTitle className="sr-only">Beräkna din beställning</DialogTitle>
         <DialogDescription className="sr-only">Fill out the form to get an approximate estimate for your order</DialogDescription>
-        <div className="relative">
+        <form noValidate onSubmit={handleContactUs} className="relative">
           {/* Close Button */}
           <button
+            type="button"
             onClick={handleClose}
             className="absolute -top-3 -right-3 min-w-[40px] min-h-[40px] w-10 h-10 bg-white flex items-center justify-center hover:bg-gray-100 transition-colors shadow-md border border-gray-200 max-sm:w-8 max-sm:h-8 max-sm:min-w-[32px] max-sm:min-h-[32px] max-sm:-top-2 max-sm:-right-2"
             style={{ borderRadius: '50%', aspectRatio: '1/1' }}
@@ -235,67 +249,47 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Form Section */}
-              <div className="space-y-4">
-                {/* Surface Treatment Display */}
-                {/* {(surfaceTreatment || productDetails?.surfaceTreatment) && (
-                  <div className="w-full h-12 px-4 rounded-full border-0 bg-gray-100 flex items-center text-gray-700">
-                    <span className="text-sm text-gray-500 mr-2">Surface:</span>
-                    <span>{surfaceTreatment || productDetails?.surfaceTreatment}</span>
+            <div className="space-y-4">
+              {fields.map(({ key, label, unit }) => {
+                const error = showErrors && errors[key];
+                const fieldProps = {
+                  required: true,
+                  name: key,
+                  'aria-label': label,
+                  'aria-invalid': Boolean(error),
+                  'aria-describedby': error ? `order-${key}-error` : undefined,
+                  value: formData[key],
+                  onChange: handleInputChange,
+                };
+                return (
+                  <div key={key}>
+                    <div className="relative">
+                      {key === 'message' ? (
+                        <label className="block text-sm font-medium text-gray-700">
+                          {label} *
+                          <Textarea
+                            {...fieldProps}
+                            rows={3}
+                            placeholder="Beskriv kort dina önskemål, t.ex. om leverans eller ytbehandling."
+                            className="mt-1 resize-y rounded-2xl border-0 bg-white px-4 py-3 font-normal shadow-sm aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-600"
+                          />
+                        </label>
+                      ) : (
+                        <Input
+                          {...fieldProps}
+                          type={key === 'email' ? 'email' : 'text'}
+                          placeholder={label + ' *'}
+                          inputMode={unit ? 'decimal' : undefined}
+                          className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-500 text-gray-700 shadow-sm aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-600"
+                        />
+                      )}
+                      {unit && <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 text-sm">{unit}</span>}
+                    </div>
+                    {error && <p id={`order-${key}-error`} role="alert" className="mt-1 px-3 text-sm text-red-700">{error}</p>}
                   </div>
-                )} */}
-                
-                {/* Color Name Display */}
-                {/* {(toneColor || productDetails?.colorName) && (
-                  <div className="w-full h-12 px-4 rounded-full border-0 bg-gray-100 flex items-center text-gray-700">
-                    <span className="text-sm text-gray-500 mr-2">Color:</span>
-                    <span>{toneColor || productDetails?.colorName}</span>
-                  </div>
-                )} */}
-                
-                <div className="relative">
-                  <Input
-                    type="text"
-                    name="length"
-                    placeholder=" Längd"
-                    value={formData.length}
-                    onChange={handleInputChange}
-                    className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
-                    inputMode="decimal"
-                    pattern="[0-9]*\.?[0-9]*"
-                  />
-                  <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">mm</span>
-                </div>
-                
-                <div className="relative">
-                  <Input
-                    type="text"
-                    name="width"
-                    placeholder="Bredd"
-                    value={formData.width}
-                    onChange={handleInputChange}
-                    className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
-                    inputMode="decimal"
-                    pattern="[0-9]*\.?[0-9]*"
-                  />
-                  <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">mm</span>
-                </div>
-                
-                <div className="relative">
-                  <Input
-                    type="text"
-                    name="square"
-                    placeholder="Yta"
-                    value={formData.square}
-                    onChange={handleInputChange}
-                    className="w-full h-12 px-4 pr-12 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm"
-                    inputMode="decimal"
-                    pattern="[0-9]*\.?[0-9]*"
-                  />
-                  <span className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-500 text-sm">m²</span>
-                </div>
-                <div className="relative"> <Input type="email" name="email" placeholder="Email" value={formData.email} onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value })) } className="w-full h-12 px-4 rounded-full border-0 bg-white placeholder-gray-400 text-gray-700 shadow-sm" required /> </div>
-              </div>
+                );
+              })}
+            </div>
 
             {/* Price Section */}
             <div className="flex flex-col justify-center items-center lg:items-start">
@@ -312,13 +306,14 @@ const CalculateOrderPopup: React.FC<CalculateOrderPopupProps> = ({ children, pro
           {/* Action Buttons */}
           <div className="flex justify-start mt-8">
             <button
-              onClick={handleContactUs}
+              type="submit"
+              disabled={isSubmitting}
               className="bg-white hover:bg-gray-50 text-[#454545] py-3 px-8 rounded-full font-medium border border-gray-200 transition-colors"
             >
               Kontakta oss
             </button>
           </div>
-        </div>
+        </form>
       </DialogContent>
     </Dialog>
   );

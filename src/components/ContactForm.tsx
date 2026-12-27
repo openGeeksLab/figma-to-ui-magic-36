@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-//import { supabase } from '@/integrations/supabase/client';
+import { validEmail, validPhone } from '../../supabase/functions/_shared/contactValidation';
 interface FormData {
   name: string;
   email: string;
@@ -35,22 +35,17 @@ const ContactForm = () => {
     // Email validation
     if (!formData.email.trim()) {
       newErrors.email = t('emailRequired');
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    } else if (!validEmail(formData.email)) {
       newErrors.email = t('validEmailRequired');
     }
     
     // Phone validation
     if (!formData.phone.trim()) {
       newErrors.phone = t('phoneRequired');
-    } else {
-      // Remove all non-digit characters for validation
-      const cleanPhone = formData.phone.replace(/\D/g, '');
-      // Check if it's a valid phone number (at least 7 digits, max 15)
-      if (cleanPhone.length < 7 || cleanPhone.length > 15) {
-        newErrors.phone = t('validPhoneRequired');
-      }
+    } else if (!validPhone(formData.phone)) {
+      newErrors.phone = t('validPhoneRequired');
     }
-    
+
     // Message validation
     if (!formData.message.trim()) {
       newErrors.message = t('messageRequired');
@@ -97,7 +92,7 @@ const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!validateForm()) {
+    if (isSubmitting || !validateForm()) {
       return;
     }
     
@@ -111,7 +106,7 @@ const ContactForm = () => {
           'Content-Type': 'application/json',
           
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, name: formData.name.trim(), email: formData.email.trim() }),
       });
 
       const text = await response.text();
@@ -168,10 +163,10 @@ const result = text ? JSON.parse(text) : {};
           </p>
           
           <div className="flex justify-end items-start gap-6 w-full relative bg-[#E5E4E0] p-12 max-xl:p-8 rounded-[28px] max-lg:justify-center max-lg:p-8 max-md:p-6 max-sm:p-4 mx-0 mt-[56px] max-xl:px-0 px-[78px] py-0">
-            <form onSubmit={handleSubmit} className="flex w-[544px] max-xl:w-full max-xl:max-w-lg flex-col items-start gap-6 max-lg:w-full max-lg:max-w-md max-lg:mx-auto mx-[48px] max-xl:mx-0 my-[50px]">
+            <form noValidate onSubmit={handleSubmit} className="flex w-[544px] max-xl:w-full max-xl:max-w-lg flex-col items-start gap-6 max-lg:w-full max-lg:max-w-md max-lg:mx-auto mx-[48px] max-xl:mx-0 my-[50px]">
               <div className="flex flex-col items-start gap-6 w-full">
                 <div className="w-full">
-                  <input type="text" name="name" value={formData.name} onChange={handleInputChange} placeholder={t('namePlaceholder')} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.name ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.name ? 'true' : 'false'} aria-describedby={errors.name ? 'name-error' : undefined} />
+                  <input type="text" name="name" required value={formData.name} onChange={handleInputChange} placeholder={t('namePlaceholder') + ' *'} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.name ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.name ? 'true' : 'false'} aria-describedby={errors.name ? 'name-error' : undefined} />
                   {errors.name && <p id="name-error" className="text-red-500 text-sm mt-1 px-2" role="alert">
                       {errors.name}
                     </p>}
@@ -179,21 +174,21 @@ const result = text ? JSON.parse(text) : {};
               </div>
               
               <div className="w-full">
-                <input type="email" name="email" value={formData.email} onChange={handleInputChange} placeholder={t('emailPlaceholder')} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.email ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.email ? 'true' : 'false'} aria-describedby={errors.email ? 'email-error' : undefined} />
+                <input type="email" name="email" required value={formData.email} onChange={handleInputChange} placeholder={t('emailPlaceholder') + ' *'} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.email ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.email ? 'true' : 'false'} aria-describedby={errors.email ? 'email-error' : undefined} />
                 {errors.email && <p id="email-error" className="text-red-500 text-sm mt-1 px-2" role="alert">
                     {errors.email}
                   </p>}
               </div>
               
               <div className="w-full">
-                <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder={t('phonePlaceholder')} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.phone ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.phone ? 'true' : 'false'} aria-describedby={errors.phone ? 'phone-error' : undefined} />
+                <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} placeholder={t('phonePlaceholder') + ' *'} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.phone ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.phone ? 'true' : 'false'} aria-describedby={errors.phone ? 'phone-error' : undefined} />
                 {errors.phone && <p id="phone-error" className="text-red-500 text-sm mt-1 px-2" role="alert">
                     {errors.phone}
                   </p>}
               </div>
               
               <div className="w-full">
-                <textarea name="message" value={formData.message} onChange={handleInputChange} placeholder={t('messagePlaceholder')} rows={4} className={`flex h-[134px] items-start gap-2.5 w-full border bg-white px-8 py-6 rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base resize-none focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.message ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.message ? 'true' : 'false'} aria-describedby={errors.message ? 'message-error' : undefined} />
+                <textarea name="message" required value={formData.message} onChange={handleInputChange} placeholder={t('messagePlaceholder') + ' *'} rows={4} className={`flex h-[134px] items-start gap-2.5 w-full border bg-white px-8 py-6 rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base resize-none focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.message ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.message ? 'true' : 'false'} aria-describedby={errors.message ? 'message-error' : undefined} />
                 {errors.message && <p id="message-error" className="text-red-500 text-sm mt-1 px-2" role="alert">
                     {errors.message}
                   </p>}
