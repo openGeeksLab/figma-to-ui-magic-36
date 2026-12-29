@@ -527,28 +527,6 @@ const ProductDetail = () => {
         </div>
       </section>
 
-      {/* Personalised Orders Section */}
-      <section className="px-4 py-8 bg-[#F3F0E7] rounded-2xl mx-4 mt-8 max-md:px-3 max-sm:px-2 max-md:mx-3 max-sm:mx-2 overflow-hidden">
-        <div className="mx-auto max-w-full">
-          <h2 className="text-2xl md:text-4xl font-bold text-[#454545] mb-8 max-sm:text-xl break-words">{t('personalisedOrders')}</h2>
-           <p className="text-lg text-gray-600 leading-relaxed mb-4">
-             {product?.name} {t('productDescription')}
-           </p>
-          <CalculateOrderPopup
-            productDetails={{
-              productName: product.name,
-              surfaceTreatment: selectedSurfaceTreatment,
-              dimension: selectedDimension,
-              colorName: colorNames[selectedColorSwatch]
-            }}
-          >
-            <button className="bg-white text-[#454545] px-6 py-3 rounded-[28px] text-sm font-medium hover:bg-gray-50 transition-colors">
-              {t('fillTheForm')}
-            </button>
-          </CalculateOrderPopup>
-        </div>
-      </section>
-
       {/* Similar Products Section */}
       {similarProducts.length > 0 && (
         <section className="w-full px-4 py-12 max-md:px-3 max-sm:px-2 overflow-hidden">
