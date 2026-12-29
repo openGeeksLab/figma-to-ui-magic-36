@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
 import CalculateOrderPopup from '@/components/CalculateOrderPopup';
 import { supabase } from "@/integrations/supabase/client";
@@ -567,8 +568,9 @@ const ProductDetail = () => {
           </div>
         </section>
       )}
-      
-      
+
+      <ContactForm productPage />
+
       <div className="flex flex-col items-start w-full bg-[#F3F0E7] px-4 py-0 max-sm:px-2 max-sm:py-0 overflow-x-hidden">
         <FAQ />
         <Footer />

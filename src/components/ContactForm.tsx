@@ -13,7 +13,7 @@ interface FormErrors {
   phone?: string;
   message?: string;
 }
-const ContactForm = () => {
+const ContactForm = ({ productPage = false }: { productPage?: boolean }) => {
   const { t } = useTranslation();
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -133,7 +133,7 @@ const result = text ? JSON.parse(text) : {};
     }
   };
   if (isSubmitted) {
-    return <section className="flex h-[1053px] justify-center items-start w-full px-8 py-24 rounded-[28px] max-md:h-auto max-md:px-5 max-md:py-[60px] max-sm:px-4 max-sm:py-10" id="contact">
+    return <section className={productPage ? "flex justify-center px-4 py-16" : "flex h-[1053px] justify-center items-start w-full px-8 py-24 rounded-[28px] max-md:h-auto max-md:px-5 max-md:py-[60px] max-sm:px-4 max-sm:py-10"} id="contact">
         <div className="flex w-[1102px] flex-col justify-center items-center gap-8 max-md:w-full">
           <div className="w-[477px] text-[#454545] text-center text-[42px] font-bold max-md:w-full max-md:text-[32px] max-sm:text-2xl">
             <div className="text-[#454545]">{t('thankYouMessage')}</div>
@@ -148,22 +148,34 @@ const result = text ? JSON.parse(text) : {};
         </div>
       </section>;
   }
-  return <section id="contact" className="flex h-[1053px] justify-center items-start w-full px-8 rounded-[28px] max-md:h-auto max-md:px-5 max-sm:px-4 pt-[95px]">
-      <div className="flex w-[1102px] flex-col justify-center items-center gap-8 max-md:w-full">
+  return <section id="contact" className={productPage
+          ? "mx-auto w-full max-w-[1166px] px-4 pb-12 pt-6 md:px-8 md:pb-[70px]"
+          : "flex h-[1053px] justify-center items-start w-full px-8 rounded-[28px] max-md:h-auto max-md:px-5 max-sm:px-4 pt-[95px]"}>
+      <div className={productPage
+          ? "w-full"
+          : "flex w-[1102px] flex-col justify-center items-center gap-8 max-md:w-full"}>
+        {!productPage && (
         <header className="w-[477px] text-[#454545] text-center text-[42px] font-bold max-md:w-full max-md:text-[32px] max-sm:text-2xl">
           <h2>
             <span className="text-[#454545]">{t('experienceExcellence')} </span>
             <span className="text-[#DCB481]">{t('excellenceHighlight')}</span>
           </h2>
         </header>
+        )}
         
         <div className="flex flex-col items-start gap-[5px] w-full">
-          <p className="text-[#454545] text-center text-lg font-normal leading-[26.28px] w-full max-sm:text-base my-[57px] py-0">
+          <p className={productPage
+          ? "w-full text-center text-lg leading-[26.28px] text-[#454545] max-sm:text-base"
+          : "text-[#454545] text-center text-lg font-normal leading-[26.28px] w-full max-sm:text-base my-[57px] py-0"}>
             {t('contactFormDescription')}
           </p>
           
-          <div className="flex justify-end items-start gap-6 w-full relative bg-[#E5E4E0] p-12 max-xl:p-8 rounded-[28px] max-lg:justify-center max-lg:p-8 max-md:p-6 max-sm:p-4 mx-0 mt-[56px] max-xl:px-0 px-[78px] py-0">
-            <form noValidate onSubmit={handleSubmit} className="flex w-[544px] max-xl:w-full max-xl:max-w-lg flex-col items-start gap-6 max-lg:w-full max-lg:max-w-md max-lg:mx-auto mx-[48px] max-xl:mx-0 my-[50px]">
+          <div className={productPage
+          ? "relative mt-6 w-full rounded-[28px] bg-[#E5E4E0] p-5 sm:p-8 lg:mt-[113px] lg:min-h-[577px] lg:p-0 lg:py-[50px]"
+          : "flex justify-end items-start gap-6 w-full relative bg-[#E5E4E0] p-12 max-xl:p-8 rounded-[28px] max-lg:justify-center max-lg:p-8 max-md:p-6 max-sm:p-4 mx-0 mt-[56px] max-xl:px-0 px-[78px] py-0"}>
+            <form noValidate onSubmit={handleSubmit} className={productPage
+          ? "flex w-full flex-col items-start gap-6 lg:ml-[11.43%] lg:w-[42.56%]"
+          : "flex w-[544px] max-xl:w-full max-xl:max-w-lg flex-col items-start gap-6 max-lg:w-full max-lg:max-w-md max-lg:mx-auto mx-[48px] max-xl:mx-0 my-[50px]"}>
               <div className="flex flex-col items-start gap-6 w-full">
                 <div className="w-full">
                   <input type="text" name="name" required value={formData.name} onChange={handleInputChange} placeholder={t('namePlaceholder') + ' *'} className={`flex h-[58px] items-center gap-2.5 w-full border bg-white px-8 py-[18px] rounded-[28px] border-solid max-sm:px-5 max-sm:py-4 text-lg font-normal leading-[26.28px] max-sm:text-base focus:outline-none focus:ring-2 focus:ring-[#DCB481] ${errors.name ? 'border-red-500' : 'border-[#E5E4E0]'}`} aria-invalid={errors.name ? 'true' : 'false'} aria-describedby={errors.name ? 'name-error' : undefined} />
@@ -199,7 +211,9 @@ const result = text ? JSON.parse(text) : {};
               </button>
             </form>
             
-            <div className="w-[414px] h-[577px] relative top-[-73px] left-12 hidden lg:block">
+            <div className={productPage
+              ? "absolute right-[2.72%] top-[-73px] hidden h-[577px] w-[32.4%] lg:block"
+              : "w-[414px] h-[577px] relative top-[-73px] left-12 hidden lg:block"}>
               <div className="relative w-full h-full">
                 <img src="https://cdn.builder.io/api/v1/image/assets/TEMP/0bdaedf6a2b4b249871135b39b9604b32a3debd6?width=826" alt="Wood panel installation example" className="w-[413px] h-[577px] absolute object-cover rounded-[28px] left-0 top-[-25px]" />
               </div>
