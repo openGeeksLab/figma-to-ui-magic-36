@@ -58,6 +58,8 @@ const ProductDetail = () => {
       if (product.sizes && Array.isArray(product.sizes) && product.sizes.length > 0) {
         const sizes = product.sizes as string[];
         setSelectedDimension(`${sizes[0]} mm`);
+      } else {
+        setSelectedDimension('');
       }
     }
   }, [product]);
@@ -193,6 +195,8 @@ const ProductDetail = () => {
     { url: product?.main_picture_url || '', isMain: true },
     ...productImages.map(img => ({ url: img.image_url, isMain: false }))
   ];
+
+  const surfaceLabel = selectedSurfaceTreatment === 'Brushed' ? t('brushed') : t('smoothPlaned');
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden w-full">
@@ -481,14 +485,7 @@ const ProductDetail = () => {
                        <div>
   {/* Selected: "{selectedSurfaceTreatment}" */}
 </div>
-      <span className="text-gray-600">{t('surface')}: {
-    selectedSurfaceTreatment === 'Smooth planed'
-      ? t('smoothPlaned')
-      : selectedSurfaceTreatment === 'Brushed'
-        ? t('brushed')
-        : selectedSurfaceTreatment
-  }
-</span>
+      <span className="text-gray-600">{t('surface')}: {surfaceLabel}</span>
                      </div>
                      
                      {/* Selected Color */}
@@ -561,7 +558,15 @@ const ProductDetail = () => {
         </section>
       )}
 
-      <ContactForm productPage />
+      <ContactForm
+        key={product.id}
+        selection={{
+          product: product.name,
+          surface: surfaceLabel,
+          dimension: selectedDimension,
+          color: colorNames[selectedColorSwatch],
+        }}
+      />
 
       <div className="flex flex-col items-start w-full bg-[#F3F0E7] px-4 py-0 max-sm:px-2 max-sm:py-0 overflow-x-hidden">
         <FAQ />

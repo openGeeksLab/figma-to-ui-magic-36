@@ -13,7 +13,15 @@ interface FormErrors {
   phone?: string;
   message?: string;
 }
-const ContactForm = ({ productPage = false }: { productPage?: boolean }) => {
+interface ProductSelection {
+  product: string;
+  surface: string;
+  dimension: string;
+  color: string;
+}
+
+const ContactForm = ({ selection }: { selection?: ProductSelection }) => {
+  const productPage = Boolean(selection);
   const { t } = useTranslation();
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -99,14 +107,24 @@ const ContactForm = ({ productPage = false }: { productPage?: boolean }) => {
     setIsSubmitting(true);
     
     try {
-      // Use direct fetch to the edge function
+      // productDetails is reserved for calculator requests with numeric measurements.
+      const message = selection
+        ? [
+            `Produkt: ${selection.product}`,
+            `Ytbehandling: ${selection.surface}`,
+            `Dimensioner: ${selection.dimension || '–'}`,
+            `Tonfärg: ${selection.color}`,
+            '',
+            formData.message.trim(),
+          ].join('\n')
+        : formData.message;
       const response = await fetch('https://gcfxfjazoyzxtevangwh.supabase.co/functions/v1/send-contact-email', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           
         },
-        body: JSON.stringify({ ...formData, name: formData.name.trim(), email: formData.email.trim() }),
+        body: JSON.stringify({ ...formData, message, name: formData.name.trim(), email: formData.email.trim() }),
       });
 
       const text = await response.text();
