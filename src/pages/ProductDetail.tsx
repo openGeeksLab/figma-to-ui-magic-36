@@ -5,7 +5,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
-import CalculateOrderPopup from '@/components/CalculateOrderPopup';
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { ChevronDown, Check } from 'lucide-react';
@@ -510,19 +509,12 @@ const ProductDetail = () => {
                 </div>
                </div>
 
-              {/* Calculate Price Button */}
-              <CalculateOrderPopup
-                productDetails={{
-                  productName: product.name,
-                  surfaceTreatment: selectedSurfaceTreatment,
-                  dimension: selectedDimension,
-                  colorName: colorNames[selectedColorSwatch]
-                }}
+              <a
+                href="#contact"
+                className="block w-full bg-[#DCB481] text-center text-white py-4 px-6 rounded-lg font-semibold hover:bg-[#C8A373] transition-colors text-lg"
               >
-                <button className="w-full bg-[#DCB481] text-white py-4 px-6 rounded-lg font-semibold hover:bg-[#C8A373] transition-colors text-lg">
-                  {/* Calculate Price */} Beräkna pris
-                </button>
-              </CalculateOrderPopup>
+                Beräkna pris
+              </a>
             </div>
           </div>
         </div>
