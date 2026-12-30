@@ -510,7 +510,7 @@ const ProductDetail = () => {
                 href="#contact"
                 className="block w-full bg-[#DCB481] text-center text-white py-4 px-6 rounded-lg font-semibold hover:bg-[#C8A373] transition-colors text-lg"
               >
-                Beräkna pris
+                {t('sendInquiry')}
               </a>
             </div>
           </div>
